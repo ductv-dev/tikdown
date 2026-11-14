@@ -1,0 +1,12 @@
+# Build context của cả 2 Dockerfile là thư mục gốc monorepo
+.git
+**/node_modules
+**/dist
+**/*.tsbuildinfo
+**/coverage
+**/.env
+**/.env.*
+!**/.env.example
+**/cookies*.txt
+apps/backend/test
+**/*.md

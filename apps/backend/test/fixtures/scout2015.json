@@ -1,0 +1,142 @@
+{
+ "id": "6718335390845095173",
+ "title": "Scramble up ur name & I’ll try to guess it😍❤️ #foryoupage #petsoftikt...",
+ "uploader": "scout2015",
+ "channel": "Scout, Suki & Stella",
+ "duration": 10,
+ "thumbnail": "https://p16-sign.tiktokcdn.com/example.jpeg",
+ "formats": [
+  {
+   "format_id": "audio",
+   "format_note": null,
+   "ext": "mp3",
+   "protocol": "https",
+   "vcodec": "none",
+   "acodec": "mp3",
+   "width": null,
+   "height": null,
+   "filesize": null,
+   "tbr": null
+  },
+  {
+   "format_id": "h264_540p_992286-0",
+   "format_note": null,
+   "ext": "mp4",
+   "protocol": "https",
+   "vcodec": "h264",
+   "acodec": "aac",
+   "width": 576,
+   "height": 1024,
+   "filesize": 1307586,
+   "tbr": 992
+  },
+  {
+   "format_id": "h264_540p_992286-1",
+   "format_note": null,
+   "ext": "mp4",
+   "protocol": "https",
+   "vcodec": "h264",
+   "acodec": "aac",
+   "width": 576,
+   "height": 1024,
+   "filesize": 1307586,
+   "tbr": 992
+  },
+  {
+   "format_id": "h264_540p_1376802-0",
+   "format_note": null,
+   "ext": "mp4",
+   "protocol": "https",
+   "vcodec": "h264",
+   "acodec": "aac",
+   "width": 576,
+   "height": 1024,
+   "filesize": 1814281,
+   "tbr": 1376
+  },
+  {
+   "format_id": "h264_540p_1376802-1",
+   "format_note": null,
+   "ext": "mp4",
+   "protocol": "https",
+   "vcodec": "h264",
+   "acodec": "aac",
+   "width": 576,
+   "height": 1024,
+   "filesize": 1814281,
+   "tbr": 1376
+  },
+  {
+   "format_id": "h264_540p_2240963-0",
+   "format_note": null,
+   "ext": "mp4",
+   "protocol": "https",
+   "vcodec": "h264",
+   "acodec": "aac",
+   "width": 576,
+   "height": 1024,
+   "filesize": 2953029,
+   "tbr": 2240
+  },
+  {
+   "format_id": "h264_540p_2240963-1",
+   "format_note": null,
+   "ext": "mp4",
+   "protocol": "https",
+   "vcodec": "h264",
+   "acodec": "aac",
+   "width": 576,
+   "height": 1024,
+   "filesize": 2953029,
+   "tbr": 2240
+  },
+  {
+   "format_id": "bytevc1_540p_1297374-0",
+   "format_note": null,
+   "ext": "mp4",
+   "protocol": "https",
+   "vcodec": "h265",
+   "acodec": "aac",
+   "width": 576,
+   "height": 1024,
+   "filesize": 1728265,
+   "tbr": 1297
+  },
+  {
+   "format_id": "bytevc1_540p_1297374-1",
+   "format_note": null,
+   "ext": "mp4",
+   "protocol": "https",
+   "vcodec": "h265",
+   "acodec": "aac",
+   "width": 576,
+   "height": 1024,
+   "filesize": 1728265,
+   "tbr": 1297
+  },
+  {
+   "format_id": "bytevc1_720p_1504834-0",
+   "format_note": null,
+   "ext": "mp4",
+   "protocol": "https",
+   "vcodec": "h265",
+   "acodec": "aac",
+   "width": 720,
+   "height": 1280,
+   "filesize": 2004627,
+   "tbr": 1504
+  },
+  {
+   "format_id": "bytevc1_720p_1504834-1",
+   "format_note": null,
+   "ext": "mp4",
+   "protocol": "https",
+   "vcodec": "h265",
+   "acodec": "aac",
+   "width": 720,
+   "height": 1280,
+   "filesize": 2004627,
+   "tbr": 1504
+  }
+ ]
+}

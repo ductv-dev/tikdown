@@ -1,0 +1,37 @@
+# Render Blueprint – deploy backend lên Render free tier (Docker).
+# Dashboard → New → Blueprint → chọn repo này.
+services:
+  - type: web
+    name: tiktok-downloader-api
+    runtime: docker
+    plan: free
+    region: singapore
+    # Build context là gốc monorepo để Docker thấy packages/shared
+    dockerfilePath: ./apps/backend/Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    autoDeploy: true
+    # Chỉ deploy lại khi backend hoặc phần dùng chung thay đổi
+    buildFilter:
+      paths:
+        - apps/backend/**
+        - packages/shared/**
+        - package.json
+        - pnpm-lock.yaml
+        - pnpm-workspace.yaml
+    envVars:
+      # Domain frontend trên Vercel, vd. https://tiktok-downloader.vercel.app
+      - key: CORS_ORIGIN
+        sync: false
+      # Render đặt 1 reverse proxy trước app (xem README để kiểm tra lại)
+      - key: TRUST_PROXY
+        value: "1"
+      # Free tier chỉ 512MB RAM
+      - key: YTDLP_MAX_CONCURRENT
+        value: "2"
+      # Tuỳ chọn – khi TikTok chặn IP của Render
+      - key: YTDLP_PROXY
+        sync: false
+      # Tuỳ chọn – upload cookies.txt ở mục Secret Files rồi đặt giá trị /etc/secrets/cookies.txt
+      - key: YTDLP_COOKIES_FILE
+        sync: false

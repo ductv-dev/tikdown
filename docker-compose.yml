@@ -1,0 +1,30 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: apps/backend/Dockerfile
+    environment:
+      PORT: 3000
+      TRUST_PROXY: 1 # đứng sau nginx của frontend
+      CORS_ORIGIN: ${CORS_ORIGIN:-}
+      YTDLP_PROXY: ${YTDLP_PROXY:-}
+      YTDLP_COOKIES_FILE: ${YTDLP_COOKIES_FILE:-}
+    # Bỏ comment để dùng cookies (đặt file tại apps/backend/cookies.txt) và set YTDLP_COOKIES_FILE=/run/secrets/cookies.txt
+    # volumes:
+    #   - ./apps/backend/cookies.txt:/run/secrets/cookies.txt:ro
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: apps/frontend/Dockerfile
+      args:
+        VITE_API_URL: "" # cùng domain, nginx proxy /api → backend
+    ports:
+      - "80:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
