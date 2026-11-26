@@ -29,6 +29,11 @@ services:
       # Free tier chỉ 512MB RAM
       - key: YTDLP_MAX_CONCURRENT
         value: "2"
+      # Free tier chỉ 0.1 CPU – yt-dlp resolve mất ~25s, cần timeout rộng hơn mặc định 30s
+      - key: YTDLP_RESOLVE_TIMEOUT_MS
+        value: "60000"
+      - key: YTDLP_DOWNLOAD_START_TIMEOUT_MS
+        value: "60000"
       # Tuỳ chọn – khi TikTok chặn IP của Render
       - key: YTDLP_PROXY
         sync: false

@@ -1,4 +1,4 @@
-import { HttpStatus, Injectable, Logger } from '@nestjs/common';
+import { HttpStatus, Injectable, Logger, type OnModuleInit } from '@nestjs/common';
 import { execFile, spawn } from 'node:child_process';
 import { copyFile, mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -10,6 +10,9 @@ import type { YtdlpExit, YtdlpInfo, YtdlpStream } from './ytdlp.types.js';
 
 const MAX_JSON_BYTES = 32 * 1024 * 1024;
 const MAX_STDERR_BYTES = 64 * 1024;
+const VERSION_TTL_MS = 30 * 60 * 1000;
+const VERSION_TIMEOUT_MS = 60_000;
+const VERSION_RETRY_MS = 60_000;
 
 interface PreparedArgs {
   args: string[];
@@ -21,10 +24,13 @@ interface PreparedArgs {
  * (execFile/spawn, shell: false) – không bao giờ ghép chuỗi lệnh shell.
  */
 @Injectable()
-export class YtdlpService {
+export class YtdlpService implements OnModuleInit {
   private readonly logger = new Logger(YtdlpService.name);
   private readonly config = getConfig();
   private active = 0;
+  private versionCache?: { value: string; at: number };
+  private versionInflight?: Promise<void>;
+  private versionRetryAt = 0;
 
   /** Giữ 1 slot chạy yt-dlp; trả về hàm nhả slot (gọi nhiều lần vẫn an toàn). */
   acquire(): () => void {
@@ -41,9 +47,39 @@ export class YtdlpService {
     };
   }
 
-  async version(): Promise<string> {
-    const { stdout } = await this.run(['--version'], 10_000);
-    return stdout.trim();
+  /**
+   * Version yt-dlp đã biết, hoặc null nếu chưa đọc được. KHÔNG BAO GIỜ chờ yt-dlp.
+   * Health check gọi rất thường xuyên: trên Render free (0.1 CPU) riêng `yt-dlp --version` đã mất >10s,
+   * nếu health check phải chờ thì Render coi service chết và restart liên tục.
+   * Làm mới ở nền khi cache hết hạn (stale-while-revalidate); lỗi thì chờ một lúc mới thử lại
+   * để không spawn Python liên tục giành CPU với request thật.
+   */
+  cachedVersion(): string | null {
+    const now = Date.now();
+    const cached = this.versionCache;
+    const stale = !cached || now - cached.at > VERSION_TTL_MS;
+    if (stale && now >= this.versionRetryAt) this.refreshVersion();
+    return cached?.value ?? null;
+  }
+
+  /** Lấy sẵn version khi khởi động (ở nền, không chặn việc mở cổng). */
+  onModuleInit(): void {
+    this.refreshVersion();
+  }
+
+  private refreshVersion(): void {
+    if (this.versionInflight) return;
+    this.versionInflight = this.run(['--version'], VERSION_TIMEOUT_MS)
+      .then(({ stdout }) => {
+        this.versionCache = { value: stdout.trim(), at: Date.now() };
+      })
+      .catch((err: Error) => {
+        this.versionRetryAt = Date.now() + VERSION_RETRY_MS;
+        this.logger.warn(`Không đọc được version yt-dlp: ${err.message}`);
+      })
+      .finally(() => {
+        this.versionInflight = undefined;
+      });
   }
 
   /** `yt-dlp -J --no-warnings --no-playlist <url>` */
